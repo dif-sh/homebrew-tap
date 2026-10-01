@@ -1,29 +1,35 @@
-# Homebrew tap template
+# dif-sh/homebrew-tap
 
-This directory is a **template** for the separate `dif-sh/homebrew-tap`
-repository. Copy `Formula/dif.rb` into that repo (not this one) once it
-exists.
+Homebrew tap for [dif](https://github.com/dif-sh/dif): feature flags and A/B
+experiments as Markdown files in your repo, compiled by `dif build` into a
+typed TypeScript client.
 
-The structure of a Homebrew tap repo is exactly this: a top-level
-`Formula/` directory with one `.rb` file per formula. Users install via:
+## Install
 
 ```sh
 brew install dif-sh/tap/dif
+dif --version
 ```
 
-Behind the scenes, that resolves to `github.com/dif-sh/homebrew-tap` and
-runs `Formula/dif.rb`.
+Upgrade with `brew upgrade dif`. The formula installs the prebuilt `dif`
+binary from the matching GitHub release (macOS arm64 and x86_64, Linux arm64
+and x86_64).
 
-## Keeping it in sync with releases
+Other ways to install the same binary: `npm install -D @dif.sh/cli`, or
+`curl -fsSL https://dif.sh/install.sh | sh`.
 
-For now the formula's `url` and `sha256` fields are placeholders. Two ways
-to keep them current:
+## Then
 
-1. **Manual**: after every `v*` tag push, copy the new tarball URL + SHA-256
-   from the GitHub release page into the formula, commit + push.
-2. **Automatic**: enable cargo-dist's `tap = "dif-sh/homebrew-tap"`
-   integration (already configured in `cli/Cargo.toml`). cargo-dist will
-   open a PR against the tap repo on every release.
+```sh
+cd your-app
+dif init
+```
 
-Once cargo-dist is bootstrapped (`cargo dist init` in `cli/`), the
-automation kicks in and this template can be deleted.
+Docs: https://www.dif.sh/docs/
+
+## Maintainers
+
+`Formula/dif.rb` is generated in
+[dif-sh/dif](https://github.com/dif-sh/dif/tree/main/dist/homebrew-tap). On
+each release the workflow there patches the `version` and `sha256` lines and
+opens a PR; the merged file is copied here. Don't edit those lines by hand.
